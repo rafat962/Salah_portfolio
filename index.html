@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html  class="scroll-smooth" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ahmed Salah Portfolio</title>
   <link href="./output.css" rel="stylesheet">
+
+
+<script src="./app.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -12,7 +15,7 @@
 </head>
 <body class="font-nunito scroll-smooth">
 <!-- intro section -->
-<div class="h-100 lg:h-screen bg-gradient-to-t from-indigo-200  dark:from-slate-800 dark:to-slate-900  relative overflow-hidden ">
+<div class="h-100 lg:h-screen bg-gradient-to-t from-indigo-200  dark:from-slate-800 dark:to-slate-900  relative overflow-hidden scroll-smooth ">
   <!-- navbar -->
     <nav class="w-full fixed top-0 bg-white z-20 shadow-md dark:bg-slate-900">
       <div class="container mx-auto py-5 flex justify-evenly  items-center ">
@@ -43,20 +46,6 @@
         </ul>
         <img id="sun_btn" class="hidden w-5 cursor-pointer " src="img/moon.png" alt="Toggle dark mode">
         <img id="moon_btn" class="w-5 cursor-pointer" src="img/4584492.png" alt="Toggle light mode">
-        <script>
-          const moon_Btn = document.getElementById("moon_btn");
-          const sun_btn = document.getElementById("sun_btn");
-          moon_Btn.addEventListener("click", () => {
-            document.documentElement.classList.add("dark");
-            moon_Btn.classList.add("hidden");
-            sun_btn.classList.remove("hidden");
-            });
-          sun_btn.addEventListener("click", () => {
-            document.documentElement.classList.remove("dark");
-              sun_btn.classList.add("hidden");
-              moon_Btn.classList.remove("hidden");
-            });
-</script>
         <div id="hamburger" class="space-y-1 mr-2 cursor-pointer z-20">
           <div class="w-6 h-0.5 bg-black dark:bg-gray-400"></div>
           <div class="w-6 h-0.5 bg-black dark:bg-gray-400"></div>
@@ -118,7 +107,7 @@
       <div class="relative dark:bg-slate-900">
         <img class="w-2/4 top-0 left-0 -z-10 absolute" src="img/dots.png" alt="">
         <div class="h-full rounded-full overflow-hidden ">
-          <img src="/img/IMG.png" alt="">
+          <img src="img/IMG.png" alt="">
         </div>
       </div>
     <!-- right -->
@@ -384,330 +373,7 @@ X</button>
   </div>
 
 </div>
-<script>
-document.addEventListener("DOMContentLoaded", async () => {
-  const chatBot = document.getElementById('chat-bot');
-  const chatWindow = document.getElementById('chat-window');
-  chatWindow.classList.remove('hidden');
-  const chatSend = document.getElementById('chat-send');
-  const chatInput = document.getElementById('chat-input');
-  const chatMessages = document.getElementById('chat-messages');
-  const chatToggle = document.getElementById('chat-togglee');
-  const suggestedQuestions = [
-  "مين أحمد صلاح؟",
-  "كيف يمكنني التواصل مع الدعم؟",
-  "ما هي مواعيد العمل؟",
-  "هل تقدمون خصومات؟",
-  "ما هي خدماتك الرئيسية؟",
-  "من هو عمي؟",
-];
-
-const chatSuggestions = document.getElementById('chat-suggestions');
-
-suggestedQuestions.forEach(q => {
-  const btn = document.createElement('button');
-  btn.textContent = q;
-  btn.className = `
-    bg-gray-100 dark:bg-gray-700 
-    text-sm text-black dark:text-white 
-    px-3 py-1 rounded-full 
-    border border-gray-300 dark:border-gray-600 
-    hover:bg-gray-200 dark:hover:bg-gray-600 
-    transition duration-300
-  `;
-  btn.addEventListener('click', () => {
-    chatInput.value = q;
-    chatSend.click();
-    chatSuggestions.classList.add('hidden');
-  });
-  chatSuggestions.appendChild(btn);
-});
-  // تحميل JSON
-  let referenceQA = {};
-  try {
-    const res = await fetch('reference.json');
-    referenceQA = await res.json();
-  } catch (err) {
-    console.error("Error loading reference.json:", err);
-  }
-
-  // تنظيف النصوص
-  function cleanText(text) {
-    return text.toLowerCase().replace(/[^\w\s\u0600-\u06ff]/gi, '').trim(); 
-  }
-
-  // البحث بالكلمات المفتاحية
-  function getBestMatchAnswer(question) {
-    const q = cleanText(question);
-    const qWords = q.split(/\s+/).filter(word => word.length > 2);
-    const MIN_MATCH_THRESHOLD = Math.ceil(qWords.length * 0.5);
-    if (qWords.length === 0) return null;
-
-    let bestMatch = null;
-    let maxMatchCount = 0;
-
-    for (const key in referenceQA) {
-      let keywords = referenceQA[key].keywords || key.split(/\s+/);
-      keywords = keywords.map(k => cleanText(k)).filter(k => k.length > 2);
-      let matchCount = keywords.filter(k => qWords.includes(k)).length;
-
-      if (matchCount > maxMatchCount) {
-        maxMatchCount = matchCount;
-        bestMatch = referenceQA[key].answer || referenceQA[key];
-      }
-    }
-
-    return maxMatchCount >= MIN_MATCH_THRESHOLD ? bestMatch : null;
-  }
-
-  // فتح/إغلاق الدردشة
-  chatToggle.addEventListener('click', () => chatWindow.classList.toggle('hidden'));
-  chatBot.addEventListener('click', () => chatWindow.classList.toggle('hidden'));
-  document.addEventListener("DOMContentLoaded", () => {
 
 
-    chatToggle.addEventListener('click', () => {
-      chatWindow.classList.toggle('hidden'); // يخفي أو يظهر الشات
-    });
-  });
-
-  // إرسال Enter
-  chatInput.addEventListener('keypress', e => {
-    if(e.key === 'Enter') { e.preventDefault(); chatSend.click(); }
-  });
-
-  // دالة Gemini
-  async function sendMessageToGemini(message) {
-    const API_KEY = "AIzaSyCwewpMiruQh35RNwZWvzVXv0Phj3s9Noo"; 
-    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`; 
-    try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents:[{ parts:[{ text: message }] }] })
-      });
-      if (!response.ok) {
-        const errorData = await response.json();
-        return `Error: ${errorData.error.message}`;
-      }
-      const data = await response.json();
-      return data.candidates[0].content.parts[0].text;
-    } catch(err) {
-      console.error(err);
-      return "Sorry, something went wrong with Gemini.";
-    }
-  }
-
-  // إرسال الرسالة
-  chatSend.addEventListener('click', async () => {
-    const message = chatInput.value.trim();
-    if(!message) return;
-
-    const userMsg = document.createElement('div');
-    userMsg.classList.add('text-right','text-black','dark:text-white','mb-2');
-    userMsg.textContent = message;
-    chatMessages.appendChild(userMsg);
-    chatInput.value = '';
-
- // رسالة انتظار
-const botMsg = document.createElement('div');
-botMsg.classList.add('text-left', 'text-gray-500', 'mb-2', 'flex', 'items-center', 'space-x-1');
-
-// إضافة 3 نقاط متحركة
-for (let i = 0; i < 3; i++) {
-  const dot = document.createElement('span');
-  dot.classList.add('w-2', 'h-2', 'bg-gray-500', 'rounded-full', 'animate-bounce','m-1');
-  dot.style.animationDelay = `${i * 0.1}s`; // تأخير كل نقطة
-  botMsg.appendChild(dot);
-}
-
-chatMessages.appendChild(botMsg);
-chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    let refAnswer = Object.keys(referenceQA).length > 0 ? getBestMatchAnswer(message) : null;
-
-    if(refAnswer) {
-      botMsg.textContent = refAnswer;
-    } else {
-      const reply = await sendMessageToGemini(message);
-      botMsg.textContent = reply;
-    }
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  });
-});
-</script>
-
-<!-- <div id="chat-window" class="hidden fixed bottom-20 right-5 w-80 h-96 bg-white shadow-lg rounded-lg flex flex-col">
-  <div class="bg-blue-500 text-white p-3 rounded-t-lg">Ahmed Salah Chat-Bot</div>
-  <div id="chat-messages" class="flex-1 p-3 overflow-y-auto dark:bg-slate-700 dark:text-gray-200">
-    <div class="text-gray-500 dark:text-gray-200">Hi, How can i Help u?</div>
-  </div>
-  <div class="p-3 border-t flex dark:bg-slate-700 dark:border-slate-600 dark:text-gray-200">
-    <input id="chat-input" type="text" placeholder="Ask Ahmed-Salah.." class="flex-1 border rounded p-2 dark:text-gray-300">
-    <button id="chat-send" class="bg-blue-500 text-white px-3 ml-2 rounded">send</button>
-  </div>
-</div> -->
-  <!-- <script>
-  document.addEventListener("DOMContentLoaded", async () => {
-    const chatBot = document.getElementById('chat-bot');
-    const chatWindow = document.getElementById('chat-window');
-    const chatSend = document.getElementById('chat-send');
-    const chatInput = document.getElementById('chat-input');
-    const chatMessages = document.getElementById('chat-messages');
-
-    // تحميل JSON وانتظارها قبل السماح بالبحث
-    let referenceQA = {};
-    try {
-      const res = await fetch('reference.json');
-      referenceQA = await res.json();
-      console.log("Reference loaded:", referenceQA);
-    } catch (err) {
-      console.error("Error loading reference.json:", err);
-    }
-
-    // تنظيف النصوص لإزالة علامات الترقيم وتحويلها لأحرف صغيرة
-  function cleanText(text) {
-    return text.toLowerCase().replace(/[^\w\s]/gi, '');
-  }
-
-  function getBestMatchAnswer(question) {
-    const q = cleanText(question);
-    let bestMatch = null;
-    let maxMatchCount = 0;
-
-    for (const key in referenceQA) {
-      const keyClean = cleanText(key);
-      const keyWords = keyClean.split(' ');
-
-      let matchCount = 0;
-      keyWords.forEach(word => {
-        if (q.includes(word)) matchCount++;
-      });
-
-      if (matchCount > maxMatchCount) {
-        maxMatchCount = matchCount;
-        bestMatch = referenceQA[key];
-      }
-    }
-
-    // لو لم نجد أي تطابق حقيقي، نرجع null عشان نسأل Gemini
-    if (maxMatchCount === 0) return null;
-    return bestMatch;
-  }
-
-    // فتح/إغلاق نافذة الدردشة
-    chatBot.addEventListener('click', () => {
-      chatWindow.classList.toggle('hidden');
-    });
-
-    // إرسال الرسالة عند الضغط على Enter
-    chatInput.addEventListener('keypress', function(event) {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        chatSend.click();
-      }
-    });
-
-    async function sendMessageToGemini(message) {
-      const API_KEY = "AIzaSyCwewpMiruQh35RNwZWvzVXv0Phj3s9Noo";
-      const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: message }] }] })
-        });
-        if (!response.ok) {
-          const errorData = await response.json();
-          return `Error: ${errorData.error.message}`;
-        }
-        const data = await response.json();
-        return data.candidates[0].content.parts[0].text;
-      } catch (err) {
-        console.error(err);
-        return "Sorry, something went wrong with Gemini.";
-      }
-    }
-
-    // إرسال الرسالة عند النقر على زر الإرسال
-    chatSend.addEventListener('click', async () => {
-      const message = chatInput.value.trim();
-      if (!message) return;
-
-      // عرض رسالة المستخدم
-      const userMsg = document.createElement('div');
-      userMsg.classList.add('text-right', 'text-black','dark:text-white', 'mb-2');
-      userMsg.textContent = message;
-      chatMessages.appendChild(userMsg);
-      chatInput.value = '';
-
-      // رسالة انتظار
-      const botMsg = document.createElement('div');
-      botMsg.classList.add('text-left', 'text-gray-500', 'mb-2');
-      botMsg.textContent = "...";
-      chatMessages.appendChild(botMsg);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-
-      // أولاً: البحث في JSON
-      let refAnswer = null;
-      if (Object.keys(referenceQA).length > 0) {
-          refAnswer = getBestMatchAnswer(message);
-      }
-      // تنظيف النصوص لإزالة علامات الترقيم وتحويلها لأحرف صغيرة
-function cleanText(text) {
- return text.toLowerCase().replace(/[^\w\s\u0600-\u06ff]/gi, '').trim(); // تحسين للغة العربية
-}
-
-function getBestMatchAnswer(question) {
-  const q = cleanText(question);
-  const qWords = q.split(/\s+/).filter(word => word.length > 2); // فصل الكلمات واستثناء الكلمات القصيرة جداً
-  const MIN_MATCH_THRESHOLD = Math.ceil(qWords.length * 0.5); // 💡 عتبة: 50% من كلمات السؤال يجب أن تتطابق
-
-  let bestMatch = null;
-  let maxMatchCount = 0;
-
-  for (const key in referenceQA) {
-    const keyClean = cleanText(key);
-    const keyWords = keyClean.split(/\s+/).filter(word => word.length > 2); 
-
-    let matchCount = 0;
-    keyWords.forEach(keyWord => {
-      // التأكد من أن الكلمة موجودة في السؤال المُدخل
-      if (qWords.includes(keyWord)) matchCount++; 
-    });
-
-    if (matchCount > maxMatchCount) {
-      maxMatchCount = matchCount;
-      bestMatch = referenceQA[key];
-    }
-  }
-
-  // إذا كان عدد التطابقات (maxMatchCount) أكبر من أو يساوي العتبة
-  if (maxMatchCount >= MIN_MATCH_THRESHOLD && maxMatchCount > 0) {
-    // ✅ وجدنا إجابة دقيقة
-    return bestMatch; 
-  }
-  
-  // ❌ لم نجد تطابقاً كافياً، نعود إلى Gemini
-  return null; 
-}
-
-      if (refAnswer) {
-        botMsg.textContent = refAnswer;
-      } else {
-        // لو مش موجود، نسأل Gemini
-        const reply = await sendMessageToGemini(message);
-        botMsg.textContent = reply;
-      }
-
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    });
-  }); -->
-  </script>
-<!--script -->
-  <script src="app.js" ></script>
-  <script src="autotyping.js"></script>
 </body> 
 </html>
