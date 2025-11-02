@@ -67,7 +67,7 @@ body.addEventListener("click", (e) => {
 document.addEventListener("DOMContentLoaded", async () => {
     const chatBot = document.getElementById("chat-bot");
     const chatWindow = document.getElementById("chat-window");
-    chatWindow.classList.remove("hidden");
+    // chatWindow.classList.remove("hidden");
     const chatSend = document.getElementById("chat-send");
     const chatInput = document.getElementById("chat-input");
     const chatMessages = document.getElementById("chat-messages");
@@ -78,7 +78,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         "ما هي مواعيد العمل؟",
         "هل تقدمون خصومات؟",
         "ما هي خدماتك الرئيسية؟",
-        "من هو عمي؟",
     ];
 
     const chatSuggestions = document.getElementById("chat-suggestions");
@@ -93,11 +92,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         border border-gray-300 dark:border-gray-600 
         hover:bg-gray-200 dark:hover:bg-gray-600 
         transition duration-300
-      `;
+    `;
         btn.addEventListener("click", () => {
             chatInput.value = q;
             chatSend.click();
-            chatSuggestions.classList.add("hidden");
+            chatSuggestions.classList.add();
         });
         chatSuggestions.appendChild(btn);
     });
@@ -250,3 +249,23 @@ document.addEventListener("DOMContentLoaded", async () => {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     });
 });
+function submitData() {
+    console.log(2);
+
+    // Create the toast container (div)
+    const toast = document.createElement("div");
+
+    // Add a class for styling the toast
+    toast.classList.add("toast");
+    
+    // Set the text content of the toast
+    toast.textContent = "Email was sent successfully";
+
+    // Append the toast to the body
+    document.body.appendChild(toast);
+
+    // Set a timeout to remove the toast after 5 seconds (5000 ms)
+    setTimeout(() => {
+        toast.remove();
+    }, 5000);
+}
